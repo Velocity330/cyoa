@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bjn0u3tayvdwd"]
+
+[ext_resource type="Script" uid="uid://buxjk2qhq67ef" path="res://Game/game.gd" id="1_bk3v5"]
+[ext_resource type="PackedScene" uid="uid://b32o3kf5kfq0m" path="res://scenes/user_interface.tscn" id="2_1r4le"]
+[ext_resource type="Script" uid="uid://cddm0vj3ny3h2" path="res://scripts/handlers/handler_mana.gd" id="2_7raqb"]
+[ext_resource type="Script" uid="uid://wygm6qqraveb" path="res://scripts/handlers/handler_electrum.gd" id="3_jcm6v"]
+[ext_resource type="Script" uid="uid://cu0h325brwksv" path="res://scripts/handlers/handler_electrum_upgrades.gd" id="4_fwxkx"]
+[ext_resource type="Script" uid="uid://bn5hfa1cymy2y" path="res://scripts/handlers/handler_mana_generator.gd" id="6_qmv3x"]
+
+[node name="Game" type="Node" unique_id=2113215430]
+script = ExtResource("1_bk3v5")
+scene_user_interface = ExtResource("2_1r4le")
+
+[node name="Handlers" type="Node" parent="." unique_id=1557534431]
+
+[node name="Mana" type="Node" parent="Handlers" unique_id=760579762]
+script = ExtResource("2_7raqb")
+
+[node name="Electrum" type="Node" parent="Handlers" unique_id=58188665]
+script = ExtResource("3_jcm6v")
+
+[node name="ElectrumUpgrades" type="Node" parent="Handlers" unique_id=2042775437]
+script = ExtResource("4_fwxkx")
+
+[node name="ManaGenerator" type="Node" parent="Handlers" unique_id=542292636 node_paths=PackedStringArray("timer")]
+script = ExtResource("6_qmv3x")
+timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="Handlers/ManaGenerator" unique_id=413977246]
+
+[node name="SaveTimer" type="Timer" parent="." unique_id=2020642967]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="Handlers/ManaGenerator/Timer" to="Handlers/ManaGenerator" method="_on_timer_timeout"]
+[connection signal="timeout" from="SaveTimer" to="." method="_on_save_timer_timeout"]

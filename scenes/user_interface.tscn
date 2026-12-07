@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://b32o3kf5kfq0m"]
+
+[ext_resource type="Script" uid="uid://be0spl4bge0rv" path="res://scripts/user_interface.gd" id="1_l2bgj"]
+[ext_resource type="PackedScene" uid="uid://bf0pkwpcnlu4j" path="res://scenes/generator.tscn" id="1_syvep"]
+[ext_resource type="Script" uid="uid://c0o0b3omej5pk" path="res://scripts/mana_label.gd" id="2_jbsfc"]
+[ext_resource type="Script" uid="uid://bjwhtcq6r838k" path="res://scripts/electrum_label.gd" id="3_xsrv6"]
+[ext_resource type="PackedScene" uid="uid://b2uqymk354687" path="res://scenes/clicker.tscn" id="3_y1h3b"]
+[ext_resource type="PackedScene" uid="uid://c3xvvrmb05137" path="res://scenes/upgrades/upgrades.tscn" id="5_cufge"]
+[ext_resource type="PackedScene" uid="uid://cjc63ebjmu2ry" path="res://scenes/views/electrum_view.tscn" id="6_lmgon"]
+
+[node name="UserInterface" type="Control" unique_id=2095790532]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l2bgj")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1800959267]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftPanel" type="Control" parent="HBoxContainer" unique_id=1567500033]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/LeftPanel" unique_id=1657378408]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Navigator" type="Control" parent="HBoxContainer/LeftPanel/VBoxContainer" unique_id=678918233]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/LeftPanel/VBoxContainer/Navigator" unique_id=801944479]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/LeftPanel/VBoxContainer/Navigator/MarginContainer" unique_id=1426982871]
+layout_mode = 2
+
+[node name="GeneratorLink" type="LinkButton" parent="HBoxContainer/LeftPanel/VBoxContainer/Navigator/MarginContainer/VBoxContainer" unique_id=1042194555]
+layout_mode = 2
+text = "Generator"
+
+[node name="ClickerLink" type="LinkButton" parent="HBoxContainer/LeftPanel/VBoxContainer/Navigator/MarginContainer/VBoxContainer" unique_id=1776566275]
+layout_mode = 2
+text = "Clicker"
+
+[node name="UpgradesLink" type="LinkButton" parent="HBoxContainer/LeftPanel/VBoxContainer/Navigator/MarginContainer/VBoxContainer" unique_id=232812009]
+layout_mode = 2
+text = "Upgrades"
+
+[node name="ElectrumLink" type="LinkButton" parent="HBoxContainer/LeftPanel/VBoxContainer/Navigator/MarginContainer/VBoxContainer" unique_id=1126273161]
+layout_mode = 2
+text = "Electrum"
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/LeftPanel/VBoxContainer" unique_id=562444389]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/LeftPanel/VBoxContainer/MarginContainer" unique_id=749167888]
+layout_mode = 2
+
+[node name="Resources" type="Control" parent="HBoxContainer/LeftPanel/VBoxContainer" unique_id=609964067]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/LeftPanel/VBoxContainer/Resources" unique_id=1600576988]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/LeftPanel/VBoxContainer/Resources/MarginContainer" unique_id=308988809]
+layout_mode = 2
+
+[node name="ManaLabel" type="Label" parent="HBoxContainer/LeftPanel/VBoxContainer/Resources/MarginContainer/VBoxContainer" unique_id=1598026123]
+layout_mode = 2
+text = "Mana: 15"
+script = ExtResource("2_jbsfc")
+
+[node name="ElectrumLabel" type="Label" parent="HBoxContainer/LeftPanel/VBoxContainer/Resources/MarginContainer/VBoxContainer" unique_id=1971289841]
+layout_mode = 2
+script = ExtResource("3_xsrv6")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=455868235]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer/MarginContainer" unique_id=1940265279]
+layout_mode = 2
+
+[node name="Mainview" type="Control" parent="HBoxContainer" unique_id=1886805834]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Generator" parent="HBoxContainer/Mainview" unique_id=1642924436 node_paths=PackedStringArray("user_interface") instance=ExtResource("1_syvep")]
+layout_mode = 1
+user_interface = NodePath("../../..")
+
+[node name="Clicker" parent="HBoxContainer/Mainview" unique_id=65379353 node_paths=PackedStringArray("user_interface") instance=ExtResource("3_y1h3b")]
+visible = false
+layout_mode = 0
+user_interface = NodePath("../../..")
+view = 1
+
+[node name="Upgrades" parent="HBoxContainer/Mainview" unique_id=711331433 node_paths=PackedStringArray("user_interface") instance=ExtResource("5_cufge")]
+visible = false
+layout_mode = 1
+user_interface = NodePath("../../..")
+
+[node name="ElectrumView" parent="HBoxContainer/Mainview" unique_id=722264485 node_paths=PackedStringArray("user_interface") instance=ExtResource("6_lmgon")]
+visible = false
+layout_mode = 1
+user_interface = NodePath("../../..")
+view = 3
+
+[connection signal="pressed" from="HBoxContainer/LeftPanel/VBoxContainer/Navigator/MarginContainer/VBoxContainer/GeneratorLink" to="." method="_on_generator_link_pressed"]
+[connection signal="pressed" from="HBoxContainer/LeftPanel/VBoxContainer/Navigator/MarginContainer/VBoxContainer/ClickerLink" to="." method="_on_clicker_link_pressed"]
+[connection signal="pressed" from="HBoxContainer/LeftPanel/VBoxContainer/Navigator/MarginContainer/VBoxContainer/UpgradesLink" to="." method="_on_upgrades_link_pressed"]
+[connection signal="pressed" from="HBoxContainer/LeftPanel/VBoxContainer/Navigator/MarginContainer/VBoxContainer/ElectrumLink" to="." method="_on_electrum_link_pressed"]

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b2uqymk354687"]
+
+[ext_resource type="Script" uid="uid://6jm6k6ek5i65" path="res://scripts/clicker.gd" id="1_ecl7i"]
+[ext_resource type="Script" uid="uid://c0o0b3omej5pk" path="res://scripts/mana_label.gd" id="2_ii1nm"]
+
+[node name="Clicker" type="Control" unique_id=65379353]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ecl7i")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=67027946]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.1749846, 0.17498463, 0.1749846, 1)
+
+[node name="Mana_Label" type="Label" parent="." unique_id=1307340889]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 0
+offset_left = 28.0
+offset_top = 27.0
+offset_right = 328.0
+offset_bottom = 127.0
+theme_override_font_sizes/font_size = 32
+text = "Mana : <value>"
+vertical_alignment = 1
+script = ExtResource("2_ii1nm")
+
+[node name="Button" type="Button" parent="." unique_id=558875585]
+layout_mode = 0
+offset_left = 467.0
+offset_top = 455.0
+offset_right = 667.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 22
+text = "Click 
+for 
+Mana"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cjc63ebjmu2ry"]
+
+[ext_resource type="Script" uid="uid://hebcm0jle07m" path="res://scripts/electrum_view.gd" id="1_85ykq"]
+[ext_resource type="PackedScene" uid="uid://chuhpd0uy5pv6" path="res://scenes/upgrades/components/compo_upgrade.tscn" id="2_pbdaf"]
+
+[node name="ElectrumView" type="Control" unique_id=722264485 node_paths=PackedStringArray("electrumup_area")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_85ykq")
+electrumup_area = NodePath("MarginContainer/VBoxContainer/ElectrumUpgrades")
+compo_upgrade_scene = ExtResource("2_pbdaf")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=372594028]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=445323973]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1035751741]
+layout_mode = 2
+text = "Electrum Upgrades"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=338529105]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=962247882]
+layout_mode = 2
+
+[node name="ElectrumUpgrades" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1315306212]
+layout_mode = 2

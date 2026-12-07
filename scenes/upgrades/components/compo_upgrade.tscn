@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://chuhpd0uy5pv6"]
+
+[ext_resource type="Script" uid="uid://by1gigdq35jv8" path="res://scripts/compo_upgrade.gd" id="1_e0lo2"]
+
+[node name="CompoUpgrade" type="Control" unique_id=1796971266 node_paths=PackedStringArray("label_title", "label_description", "button")]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 3
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e0lo2")
+label_title = NodePath("MarginContainer/HBoxContainer/Info/VBoxContainer/Title")
+label_description = NodePath("MarginContainer/HBoxContainer/Info/VBoxContainer/Description")
+button = NodePath("MarginContainer/HBoxContainer/PurchaseButton")
+
+[node name="Panel" type="Panel" parent="." unique_id=612271474]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=433319772]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=329963954]
+layout_mode = 2
+
+[node name="Info" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1375246335]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Info" unique_id=1775297282]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MarginContainer/HBoxContainer/Info/VBoxContainer" unique_id=412146367]
+layout_mode = 2
+text = "Upgrade Title"
+
+[node name="Description" type="RichTextLabel" parent="MarginContainer/HBoxContainer/Info/VBoxContainer" unique_id=331356918]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Upgrade Description
+Cost:
+Effect:"
+fit_content = true
+
+[node name="PurchaseButton" type="Button" parent="MarginContainer/HBoxContainer" unique_id=403220787]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Purchase"
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/PurchaseButton" to="." method="_on_purchase_button_pressed"]

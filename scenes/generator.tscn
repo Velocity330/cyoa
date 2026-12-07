@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bf0pkwpcnlu4j"]
+
+[ext_resource type="Script" uid="uid://bc2080b0sn1jx" path="res://scripts/generator.gd" id="1_5yxne"]
+[ext_resource type="Script" uid="uid://c0o0b3omej5pk" path="res://scripts/mana_label.gd" id="2_w5vnv"]
+
+[node name="Generator" type="Control" unique_id=1642924436 node_paths=PackedStringArray("button", "timer")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5yxne")
+button = NodePath("Button")
+timer = NodePath("Timer")
+
+[node name="Button" type="Button" parent="." unique_id=250446212]
+layout_mode = 0
+offset_left = 454.0
+offset_top = 273.0
+offset_right = 638.0
+offset_bottom = 304.0
+text = "Start Generating Mana"
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=1771829363]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 17.0
+offset_right = 607.0
+offset_bottom = 40.0
+text = "Mana: <no value>"
+horizontal_alignment = 1
+script = ExtResource("2_w5vnv")
+
+[node name="Timer" type="Timer" parent="." unique_id=1144740101]
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
